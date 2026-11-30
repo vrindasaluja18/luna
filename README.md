@@ -54,6 +54,22 @@ on a well-textured run the pose graph is worse than plain odometry, and 7 of 48
 navigation runs graze a wall because the world-frame error is larger than the
 plan's margin.*
 
+## Formal proofs (Lean)
+
+A small Lean 4 development in [`lean/`](lean/) states and proves the algebraic
+facts the stack relies on. It is core Lean only (no Mathlib), builds with
+`cd lean && lake build`, and contains no `sorry`.
+
+| Module | What is proved |
+|---|---|
+| `Luna/Grid.lean` | Occupancy log-odds stay in the clamp band under any number of updates; clamping is idempotent and monotone. |
+| `Luna/Persistence.lean` | Morse persistence is non-negative; a persistence filter is sound (nothing below threshold survives) and monotone. |
+| `Luna/Graph.lean` | A cheapest route exists among a finite set of candidate corridor routes; paths imply reachability. |
+| `Luna/Planner.lean` | If every corridor edge lifts to a grid path, every corridor route lifts to grid reachability — the corridor graph is a sound abstraction. |
+| `Luna/Control.lean` | The planner margin is `0.46 − 0.353 = 0.107` m and is below the 0.13 m minimum tracking error; the MPC chance constraint fits iff the inflated body fits, and usable width shrinks monotonically with uncertainty. |
+
+See [`lean/README.md`](lean/README.md) for the full statement list.
+
 ## What is actually implemented
 
 The repository is honest about its own state. The full pipeline is built and
