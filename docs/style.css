@@ -66,6 +66,16 @@ a:hover { border-bottom-color: var(--accent); }
 
 figure.anim { margin: 1.9rem 0 .5rem; }
 
+/* Architecture card: a wide, detailed figure, so it breaks out of the
+   narrow reading measure and centres on the viewport. */
+figure.arch { margin: 2rem 0 .5rem; width: min(90vw, 1120px);
+  margin-left: 50%; transform: translateX(-50%); }
+figure.arch img {
+  display: block; width: 100%; height: auto;
+  border: 1px solid var(--rule); border-radius: 7px; background: #fff;
+}
+figure.arch figcaption { max-width: none; }
+
 .canvas-box {
   position: relative; border: 1px solid var(--rule); border-radius: 7px;
   background: #fff; overflow: hidden;
