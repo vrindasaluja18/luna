@@ -1,183 +1,165 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1720 1190" width="1720" height="1190" role="img" aria-label="Luna architecture: a CPU-only SLAM, mapping, topology, planning and control stack">
-<rect width="1720" height="1190" fill="#fbfaf6"/>
-<text x="60" y="92" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif" font-size="60" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start" letter-spacing="2">LUNA</text>
-<text x="64" y="126" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif" font-size="18" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">A CPU-only SLAM → mapping → topology → planning → control stack.</text>
-<text x="64" y="150" font-family="'Iowan Old Style','Palatino Linotype',Palatino,Georgia,'Times New Roman',serif" font-size="18" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">No GPU, no ROS, Eigen the only dependency, ~10 MB of RAM.</text>
-<rect x="1252" y="34" width="408" height="108" rx="14" fill="#edf4f3" stroke="#9fc3bf" stroke-width="1.4" opacity="1.0"/>
-<text x="1272" y="58" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#2b6a6a" text-anchor="start" letter-spacing="2.2">COMPUTE BUDGET</text>
-<text x="1272" y="86" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="17" font-weight="700" font-style="normal" fill="#2b6a6a" text-anchor="start">8 GB  ·  4 cores  ·  no GPU</text>
-<text x="1272" y="108" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">Eigen only. No CUDA or OpenCL path.</text>
-<text x="1272" y="126" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">peak RSS ≈ 19 MB (sim) · 32 MB (navigate)</text>
-<rect x="646" y="166" width="15" height="15" rx="4" fill="#2b6a6a" stroke="#2b6a6a" stroke-width="1.2" opacity="1.0"/>
-<text x="668" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">perception &amp; estimation</text>
-<rect x="834.6" y="166" width="15" height="15" rx="4" fill="#c25a3c" stroke="#c25a3c" stroke-width="1.2" opacity="1.0"/>
-<text x="856.6" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">navigation &amp; control</text>
-<line x1="1004.6" y1="174" x2="1034.6" y2="174" stroke="#4b4950" stroke-width="1.6" stroke-linecap="round"/>
-<text x="1042.6" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">data flow</text>
-<line x1="1124.6" y1="174" x2="1154.6" y2="174" stroke="#8b877f" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="4 4"/>
-<text x="1162.6" y="178" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">feedback</text>
-<rect x="646" y="212" width="356" height="66" rx="10" fill="#edf4f3" stroke="#9fc3bf" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="212" width="6" height="66" rx="3" fill="#2b6a6a" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="236" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">World &amp; sensors</text>
-<text x="666" y="254" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">seeded world gen · kinematic bicycle</text>
-<text x="666" y="268" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">camera / IMU / odom · fault injection</text>
-<rect x="646" y="318" width="356" height="66" rx="10" fill="#edf4f3" stroke="#9fc3bf" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="318" width="6" height="66" rx="3" fill="#2b6a6a" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="342" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">Visual frontend</text>
-<text x="666" y="360" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">FAST corners (SSSE3) · BRIEF · KLT</text>
-<text x="666" y="374" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">SIMD block-matching stereo</text>
-<rect x="646" y="424" width="356" height="66" rx="10" fill="#edf4f3" stroke="#9fc3bf" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="424" width="6" height="66" rx="3" fill="#2b6a6a" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="448" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">Pose graph</text>
-<text x="666" y="466" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">fixed-lag window · Schur marginalisation</text>
-<text x="666" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">robust kernels · loop closure</text>
-<rect x="646" y="530" width="356" height="66" rx="10" fill="#edf4f3" stroke="#9fc3bf" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="530" width="6" height="66" rx="3" fill="#2b6a6a" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="554" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">Occupancy map</text>
-<text x="666" y="572" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">probabilistic occupancy grid</text>
-<text x="666" y="586" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">free-space completion · mmap tiles</text>
-<rect x="646" y="636" width="356" height="66" rx="10" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="636" width="6" height="66" rx="3" fill="#c25a3c" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="660" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">Morse topology</text>
-<text x="666" y="678" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">clearance → height function h(x)</text>
-<text x="666" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">critical points · persistence filter</text>
-<rect x="646" y="742" width="356" height="66" rx="10" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="742" width="6" height="66" rx="3" fill="#c25a3c" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="766" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">Planning</text>
-<text x="666" y="784" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">corridor-graph A* · grid-A* fallback</text>
-<text x="666" y="798" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">B-spline smoothing · collision verify</text>
-<rect x="646" y="848" width="356" height="66" rx="10" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="848" width="6" height="66" rx="3" fill="#c25a3c" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="872" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">MPC control</text>
-<text x="666" y="890" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">bicycle-model QP</text>
-<text x="666" y="904" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">chance constraints · watchdog</text>
-<rect x="646" y="954" width="356" height="66" rx="10" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.5" opacity="1.0"/>
-<rect x="646" y="954" width="6" height="66" rx="3" fill="#c25a3c" stroke="none" stroke-width="0" opacity="1.0"/>
-<text x="666" y="978" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="15" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">Plant &amp; score</text>
-<text x="666" y="996" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">executes at ground truth</text>
-<text x="666" y="1010" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">world collision check · TUM out</text>
-<line x1="824.0" y1="281" x2="824.0" y2="312" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,311 L824.0,317 L828.5,311 z" fill="#17161a"/>
-<text x="836.0" y="302.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">camera · IMU · odom frames</text>
-<line x1="824.0" y1="387" x2="824.0" y2="418" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,417 L824.0,423 L828.5,417 z" fill="#17161a"/>
-<text x="836.0" y="408.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">features · descriptor matches</text>
-<line x1="824.0" y1="493" x2="824.0" y2="524" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,523 L824.0,529 L828.5,523 z" fill="#17161a"/>
-<text x="836.0" y="514.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">optimised poses · landmarks</text>
-<line x1="824.0" y1="599" x2="824.0" y2="630" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,629 L824.0,635 L828.5,629 z" fill="#17161a"/>
-<text x="836.0" y="620.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">clearance field  h(x)</text>
-<line x1="824.0" y1="705" x2="824.0" y2="736" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,735 L824.0,741 L828.5,735 z" fill="#17161a"/>
-<text x="836.0" y="726.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">Morse–Smale corridor graph</text>
-<line x1="824.0" y1="811" x2="824.0" y2="842" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,841 L824.0,847 L828.5,841 z" fill="#17161a"/>
-<text x="836.0" y="832.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">B-spline waypoints</text>
-<line x1="824.0" y1="917" x2="824.0" y2="948" stroke="#17161a" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M819.5,947 L824.0,953 L828.5,947 z" fill="#17161a"/>
-<text x="836.0" y="938.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start" paint-order="stroke" stroke="#fbfaf6" stroke-width="3.2" stroke-linejoin="round">v, δ commands</text>
-<path d="M1002,476 C1048,476 1048,440 1004,438" fill="none" stroke="#c25a3c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M1010,433 L1003,439 L1011,444 z" fill="#c25a3c"/>
-<text x="1056" y="454" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="700" font-style="normal" fill="#c25a3c" text-anchor="start">loop closure</text>
-<text x="1056" y="468" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" font-style="normal" fill="#c25a3c" text-anchor="start">8 found · 100% precision</text>
-<line x1="646" y1="987" x2="600" y2="987" stroke="#8b877f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
-<line x1="600" y1="987" x2="600" y2="245" stroke="#8b877f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
-<line x1="600" y1="245" x2="640" y2="245" stroke="#8b877f" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/>
-<path d="M639,240 L645,245 L639,250 z" fill="#8b877f"/>
-<text x="588" y="583.0" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="middle" transform="rotate(-90 588 583.0)">closed loop · motion sensed again</text>
-<text x="56" y="210" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#2b6a6a" text-anchor="start">The constraint is the objective</text>
-<text x="56" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">It runs in 8 GB on 4 cores with no GPU.</text>
-<text x="56" y="252" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">No ROS, no CUDA, no OpenCL anywhere.</text>
-<text x="56" y="270" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">The budget is what forces the memory</text>
-<text x="56" y="288" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">decision to be made, not avoided.</text>
-<line x1="400" y1="250" x2="640" y2="245" stroke="#d5d1c5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<text x="56" y="372" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#2b6a6a" text-anchor="start">Measured accuracy, honestly</text>
-<text x="56" y="396" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4b4950">177.9 m run: ATE <tspan font-weight="700" fill="#2b6a6a">0.094%</tspan> dead-reckoning,</text>
-<text x="56" y="414" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4b4950"><tspan font-weight="700" fill="#2b6a6a">0.127%</tspan> after the pose graph.</text>
-<text x="56" y="432" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4b4950"><tspan font-weight="700" fill="#2b6a6a">8</tspan> loop closures, 100% precision, 0 false positives.</text>
-<text x="56" y="456" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#c25a3c">On a well-textured run the graph is <tspan font-style="italic">worse</tspan>:</text>
-<text x="56" y="474" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">the closures are correct but no more precise</text>
-<text x="56" y="492" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">than the odometry they correct.</text>
-<line x1="430" y1="430" x2="640" y2="457" stroke="#d5d1c5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<text x="56" y="632" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#c25a3c" text-anchor="start">Topology: a guide, not an oracle</text>
-<text x="56" y="656" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">Clearance becomes a height function;</text>
-<text x="56" y="674" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">critical points give rooms (maxima)</text>
-<text x="56" y="692" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">and doorways (saddles). Persistence</text>
-<text x="56" y="710" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">says which of them are real. If the</text>
-<text x="56" y="728" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">corridor route fails collision</text>
-<text x="56" y="746" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">verification, planning falls back to</text>
-<text x="56" y="764" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">grid A* — the fast path stays fast,</text>
-<text x="56" y="782" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">the correct path stays correct.</text>
-<line x1="408" y1="700" x2="640" y2="669" stroke="#d5d1c5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<text x="56" y="900" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="700" font-style="normal" fill="#c25a3c" text-anchor="start">Scored against the real world</text>
-<text x="56" y="924" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4b4950">96 reference runs → <tspan font-weight="700" fill="#c25a3c">77</tspan> collision-free (80%).</text>
-<text x="56" y="942" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" fill="#4b4950">48-run sweep: <tspan font-weight="700" fill="#c25a3c">22</tspan> finish, <tspan font-weight="700" fill="#c25a3c">19</tspan> refused, <tspan font-weight="700" fill="#c25a3c">7</tspan> graze.</text>
-<text x="56" y="966" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">The 7 are localization error the controller</text>
-<text x="56" y="984" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">cannot see: a plan leaves 0.107 m of margin,</text>
-<text x="56" y="1002" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">while world-frame error runs 0.13–0.2 m.</text>
-<text x="56" y="1026" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11.5" font-weight="400" font-style="italic" fill="#8b877f" text-anchor="start">Reported, not tuned away.</text>
-<line x1="430" y1="940" x2="640" y2="987" stroke="#d5d1c5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<rect x="1078" y="548" width="582" height="298" rx="16" fill="#ffffff" stroke="#e5e1d7" stroke-width="1.4" opacity="1.0"/>
-<text x="1098" y="578" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" font-style="normal" fill="#c25a3c" text-anchor="start">Morse topology — expanded</text>
-<rect x="1098" y="596" width="224" height="34" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="610" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">clearance field</text>
-<text x="1110" y="623" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">free-space distance</text>
-<line x1="1210.0" y1="630" x2="1210.0" y2="638" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,635 L1210.0,639 L1213.5,635 z" fill="#c25a3c"/>
-<rect x="1098" y="638" width="224" height="34" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="652" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">height function h(x)</text>
-<text x="1110" y="665" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">smooth scalar field</text>
-<line x1="1210.0" y1="672" x2="1210.0" y2="680" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,677 L1210.0,681 L1213.5,677 z" fill="#c25a3c"/>
-<rect x="1098" y="680" width="224" height="34" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="694" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">critical points</text>
-<text x="1110" y="707" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">index 0 / 1 / 2</text>
-<line x1="1210.0" y1="714" x2="1210.0" y2="722" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,719 L1210.0,723 L1213.5,719 z" fill="#c25a3c"/>
-<rect x="1098" y="722" width="224" height="34" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="736" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">persistence pairing</text>
-<text x="1110" y="749" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">filters noise by persistence</text>
-<line x1="1210.0" y1="756" x2="1210.0" y2="764" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,761 L1210.0,765 L1213.5,761 z" fill="#c25a3c"/>
-<rect x="1098" y="764" width="224" height="34" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="778" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">corridor graph</text>
-<text x="1110" y="791" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">rooms = maxima, doors = saddles</text>
-<text x="1340" y="614" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">A compact description of</text>
-<text x="1340" y="630" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">rooms and the doorways</text>
-<text x="1340" y="646" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">between them — A* on the</text>
-<text x="1340" y="662" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">graph is far cheaper than</text>
-<text x="1340" y="678" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">A* on the grid.</text>
-<text x="1098" y="834" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="italic" fill="#c25a3c" text-anchor="start">Guide, not oracle: the corridor route is a candidate; grid A* is the correct fallback.</text>
-<rect x="1078" y="852" width="582" height="282" rx="16" fill="#ffffff" stroke="#e5e1d7" stroke-width="1.4" opacity="1.0"/>
-<text x="1098" y="882" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14.5" font-weight="700" font-style="normal" fill="#c25a3c" text-anchor="start">MPC control — expanded</text>
-<rect x="1098" y="902" width="224" height="36" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="917" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">reference waypoints</text>
-<text x="1110" y="930" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">from the planner</text>
-<line x1="1210.0" y1="938" x2="1210.0" y2="948" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,944 L1210.0,949 L1213.5,944 z" fill="#c25a3c"/>
-<rect x="1098" y="948" width="224" height="36" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="963" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">QP solve</text>
-<text x="1110" y="976" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">bicycle model + chance constraint</text>
-<line x1="1210.0" y1="984" x2="1210.0" y2="994" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,990 L1210.0,995 L1213.5,990 z" fill="#c25a3c"/>
-<rect x="1098" y="994" width="224" height="36" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="1009" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">command  (v, δ)</text>
-<text x="1110" y="1022" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">speed and steering</text>
-<line x1="1210.0" y1="1030" x2="1210.0" y2="1040" stroke="#c25a3c" stroke-width="1.4" stroke-linecap="round"/>
-<path d="M1206.5,1036 L1210.0,1041 L1213.5,1036 z" fill="#c25a3c"/>
-<rect x="1098" y="1040" width="224" height="36" rx="7" fill="#f8efe8" stroke="#d9b3a1" stroke-width="1.2" opacity="1.0"/>
-<text x="1110" y="1055" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#17161a" text-anchor="start">divergence watchdog</text>
-<text x="1110" y="1068" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.3" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">stops if the loop diverges</text>
-<text x="1340" y="918" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">Chance constraint driven</text>
-<text x="1340" y="934" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">by the graph's relative</text>
-<text x="1340" y="950" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">covariance (Σ = 0.018 m),</text>
-<text x="1340" y="966" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">small and bounded by</text>
-<text x="1340" y="982" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.8" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="start">construction.</text>
-<text x="1098" y="1118" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.3" font-weight="400" font-style="italic" fill="#c25a3c" text-anchor="start">Plan floor 0.46 m − body half-diagonal 0.353 m = 0.107 m margin; world error 0.13–0.2 m → 7/48 graze.</text>
-<line x1="1078" y1="636" x2="1008" y2="669" stroke="#d5d1c5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<line x1="1078" y1="916" x2="1008" y2="881" stroke="#d5d1c5" stroke-width="1.1" stroke-linecap="round" stroke-dasharray="2 4"/>
-<line x1="60" y1="1128" x2="1660" y2="1128" stroke="#e5e1d7" stroke-width="1" stroke-linecap="round"/>
-<text x="60" y="1152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#8b877f" text-anchor="start">Every number on this card is produced by `make bench` from real runs; none is hand-written.</text>
-<text x="1660" y="1152" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="400" font-style="normal" fill="#4b4950" text-anchor="end">vrindasaluja18/luna  ·  salujavrinda018@gmail.com</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1040" width="1600" height="1040" role="img" aria-label="Luna architecture card, dark theme: sim, visual frontend, pose graph, occupancy map, Morse topology, planning, MPC and plant, with callouts and expanded panels">
+<rect x="0" y="0" width="1600" height="1040" rx="8" fill="#0d0e10" stroke="none" stroke-width="1.2"/>
+<text x="800" y="60" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="42" font-weight="800" font-style="normal" fill="#e8802f" text-anchor="middle">LUNA  —  CPU-only SLAM stack</text>
+<text x="800" y="88" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="12.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="middle">no GPU  ·  no ROS  ·  Eigen only  ·  8 GB / 4 cores  ·  peak RSS 19 MB sim / 32 MB navigate</text>
+<rect x="470" y="110" width="420" height="870" rx="30" fill="#c9c9c9" stroke="#8f8f8f" stroke-width="1.2"/>
+<rect x="562.0" y="906" width="236" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="923" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">World &amp; sensors (sim)</text>
+<text x="680" y="936" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">seeded world · camera · IMU · odom</text>
+<text x="680" y="968" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9" font-weight="400" font-style="italic" fill="#4a4a4a" text-anchor="middle">one tick of the stack, bottom to top</text>
+<rect x="540" y="531" width="280" height="294" rx="22" fill="#c07f3f" stroke="#8a5a26" stroke-width="1.2"/>
+<text x="556" y="551" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="800" font-style="normal" fill="#3a2410" text-anchor="start">the map-making core</text>
+<rect x="573.0" y="767" width="214" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="784" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">Visual frontend</text>
+<text x="680" y="797" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">FAST · BRIEF · KLT · stereo</text>
+<rect x="573.0" y="699" width="214" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="716" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">Pose graph</text>
+<text x="680" y="729" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">fixed-lag · Schur · closures</text>
+<rect x="573.0" y="631" width="214" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="648" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">Occupancy map</text>
+<text x="680" y="661" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">grid · free-space · mmap</text>
+<rect x="573.0" y="563" width="214" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="580" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">Morse topology</text>
+<text x="680" y="593" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">critical points · persistence</text>
+<line x1="680" y1="767" x2="680" y2="748" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,749 L680,742 L684.5,749 z" fill="#2a2a2a"/>
+<line x1="680" y1="699" x2="680" y2="680" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,681 L680,674 L684.5,681 z" fill="#2a2a2a"/>
+<line x1="680" y1="631" x2="680" y2="612" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,613 L680,606 L684.5,613 z" fill="#2a2a2a"/>
+<rect x="562.0" y="408" width="236" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="425" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">Planning</text>
+<text x="680" y="438" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">corridor A* · grid fallback</text>
+<rect x="562.0" y="336" width="236" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="353" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">MPC control</text>
+<text x="680" y="366" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">chance constraints · watchdog</text>
+<rect x="562.0" y="264" width="236" height="42" rx="8" fill="#f5f5f5" stroke="#1f1f1f" stroke-width="1.2"/>
+<text x="680" y="281" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="11" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">Plant &amp; score</text>
+<text x="680" y="294" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.2" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">truth exec · world collision</text>
+<line x1="680" y1="531" x2="680" y2="457" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,458 L680,451 L684.5,458 z" fill="#2a2a2a"/>
+<line x1="680" y1="408" x2="680" y2="385" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,386 L680,379 L684.5,386 z" fill="#2a2a2a"/>
+<line x1="680" y1="336" x2="680" y2="313" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,314 L680,307 L684.5,314 z" fill="#2a2a2a"/>
+<line x1="680" y1="264" x2="680" y2="251" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,252 L680,245 L684.5,252 z" fill="#2a2a2a"/>
+<text x="680" y="236" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="700" font-style="normal" fill="#3a3a3a" text-anchor="middle">command (v, δ)  ·  scored against the world</text>
+<line x1="680" y1="906" x2="680" y2="832" stroke="#2a2a2a" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M675.5,833 L680,826 L684.5,833 z" fill="#2a2a2a"/>
+<text x="806" y="870" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#3f3f3f" text-anchor="start" paint-order="stroke" stroke="#c9c9c9" stroke-width="3" stroke-linejoin="round">sensor frames</text>
+<text x="806" y="492" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#3f3f3f" text-anchor="start" paint-order="stroke" stroke="#c9c9c9" stroke-width="3" stroke-linejoin="round">corridor graph</text>
+<text x="806" y="396" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#3f3f3f" text-anchor="start" paint-order="stroke" stroke="#c9c9c9" stroke-width="3" stroke-linejoin="round">waypoints</text>
+<text x="806" y="324" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9" font-weight="600" font-style="normal" fill="#3f3f3f" text-anchor="start" paint-order="stroke" stroke="#c9c9c9" stroke-width="3" stroke-linejoin="round">v, δ</text>
+<rect x="792" y="706" width="92" height="18" rx="9" fill="#e8802f" stroke="none" stroke-width="0"/>
+<text x="838" y="719" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8.5" font-weight="800" font-style="normal" fill="#ffffff" text-anchor="middle">loop closure ×8</text>
+<text x="34" y="214" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">Scored against the real world</text>
+<text x="34" y="234" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" fill="#bcb7ad">96 runs → <tspan font-weight="800" fill="#e8802f">77</tspan> collision-free (80%).</text>
+<text x="34" y="250" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" fill="#bcb7ad">48-run sweep: <tspan font-weight="800" fill="#e8802f">22</tspan> finish, <tspan font-weight="800" fill="#e8802f">19</tspan> refused, <tspan font-weight="800" fill="#e8802f">7</tspan> graze.</text>
+<text x="34" y="272" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">The 7 are localization error the controller</text>
+<text x="34" y="288" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">cannot see: 0.107 m margin vs 0.13–0.2 m error.</text>
+<text x="34" y="308" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="italic" fill="#8d887f" text-anchor="start">Reported, not tuned away.</text>
+<line x1="360" y1="250" x2="564" y2="285" stroke="#8d887f" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+<text x="34" y="548" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">Topology: a guide, not an oracle</text>
+<text x="34" y="568" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">Clearance → height function; critical</text>
+<text x="34" y="584" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">points give rooms (maxima) and doors</text>
+<text x="34" y="600" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">(saddles). Persistence says which are</text>
+<text x="34" y="616" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">real. If the corridor route fails</text>
+<text x="34" y="632" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">collision verification, planning falls</text>
+<text x="34" y="648" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">back to grid A*: fast path stays fast,</text>
+<text x="34" y="664" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">correct path stays correct.</text>
+<line x1="360" y1="600" x2="571" y2="584" stroke="#8d887f" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+<text x="34" y="712" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">Measured accuracy, honestly</text>
+<text x="34" y="732" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" fill="#bcb7ad">177.9 m: ATE <tspan font-weight="800" fill="#e8802f">0.094%</tspan> dead-reckoning,</text>
+<text x="34" y="748" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" fill="#bcb7ad"><tspan font-weight="800" fill="#e8802f">0.127%</tspan> after the pose graph.</text>
+<text x="34" y="764" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" fill="#bcb7ad"><tspan font-weight="800" fill="#e8802f">8</tspan> loop closures, 100% precision, 0 false pos.</text>
+<text x="34" y="788" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" fill="#e8802f" font-style="italic">On a well-textured run the graph is worse:</text>
+<text x="34" y="804" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">correct closures, no more precise than odometry.</text>
+<line x1="360" y1="770" x2="571" y2="720" stroke="#8d887f" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+<text x="34" y="892" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="13" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">The constraint</text>
+<text x="34" y="912" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">8 GB, 4 cores, no GPU. No ROS.</text>
+<text x="34" y="928" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">Eigen is the only dependency.</text>
+<text x="34" y="944" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">No code path calls CUDA or OpenCL.</text>
+<text x="34" y="960" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">The budget forces the memory decision.</text>
+<line x1="360" y1="930" x2="564" y2="927" stroke="#8d887f" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+<rect x="980" y="120" width="580" height="250" rx="18" fill="#15171b" stroke="#cfcfcf" stroke-width="1.4" stroke-dasharray="2 6"/>
+<text x="1002" y="150" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">Visual frontend — expanded</text>
+<rect x="1012.0" y="156" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="176.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">FAST corners</text>
+<rect x="1012.0" y="200" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="220.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">BRIEF descriptors</text>
+<rect x="1012.0" y="244" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="264.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">KLT optical flow</text>
+<rect x="1012.0" y="288" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="308.5" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">stereo depth</text>
+<line x1="1110" y1="190" x2="1110" y2="193" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,192 L1110,199 L1114.5,192 z" fill="#cfcfcf"/>
+<line x1="1110" y1="234" x2="1110" y2="237" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,236 L1110,243 L1114.5,236 z" fill="#cfcfcf"/>
+<line x1="1110" y1="278" x2="1110" y2="281" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,280 L1110,287 L1114.5,280 z" fill="#cfcfcf"/>
+<text x="1232" y="176" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">SSSE3 / SSE4.1 SIMD;</text>
+<text x="1232" y="192" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">exact landmark projections</text>
+<text x="1232" y="208" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">give ground truth that no</text>
+<text x="1232" y="224" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">public dataset can supply.</text>
+<text x="1002" y="356" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="italic" fill="#8d887f" text-anchor="start">Portable fallback where SSE is absent.</text>
+<rect x="980" y="392" width="580" height="300" rx="18" fill="#15171b" stroke="#cfcfcf" stroke-width="1.4" stroke-dasharray="2 6"/>
+<text x="1002" y="422" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">Morse topology — expanded</text>
+<rect x="1012.0" y="428" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="443" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">clearance field</text>
+<text x="1110" y="455" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">free-space distance</text>
+<rect x="1012.0" y="472" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="487" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">height function h(x)</text>
+<text x="1110" y="499" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">smooth scalar field</text>
+<rect x="1012.0" y="516" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="531" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">critical points</text>
+<text x="1110" y="543" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">index 0 / 1 / 2</text>
+<rect x="1012.0" y="560" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="575" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">persistence pairing</text>
+<text x="1110" y="587" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">filters noise by persistence</text>
+<rect x="1012.0" y="604" width="196" height="34" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="619" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">corridor graph</text>
+<text x="1110" y="631" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">rooms = maxima, doors = saddles</text>
+<line x1="1110" y1="462" x2="1110" y2="465" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,464 L1110,471 L1114.5,464 z" fill="#cfcfcf"/>
+<line x1="1110" y1="506" x2="1110" y2="509" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,508 L1110,515 L1114.5,508 z" fill="#cfcfcf"/>
+<line x1="1110" y1="550" x2="1110" y2="553" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,552 L1110,559 L1114.5,552 z" fill="#cfcfcf"/>
+<line x1="1110" y1="594" x2="1110" y2="597" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,596 L1110,603 L1114.5,596 z" fill="#cfcfcf"/>
+<text x="1232" y="448" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">A compact description of</text>
+<text x="1232" y="464" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">rooms and the doorways</text>
+<text x="1232" y="480" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">between them — A* on the</text>
+<text x="1232" y="496" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">graph is far cheaper than</text>
+<text x="1232" y="512" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">A* on the grid.</text>
+<text x="1002" y="670" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="italic" fill="#e8802f" text-anchor="start">Guide, not oracle: grid A* is the correct fallback.</text>
+<rect x="980" y="714" width="580" height="286" rx="18" fill="#15171b" stroke="#cfcfcf" stroke-width="1.4" stroke-dasharray="2 6"/>
+<text x="1002" y="744" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="14" font-weight="800" font-style="normal" fill="#e9e6df" text-anchor="start">MPC control — expanded</text>
+<rect x="1012.0" y="750" width="196" height="36" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="765" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">reference waypoints</text>
+<text x="1110" y="777" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">from the planner</text>
+<rect x="1012.0" y="798" width="196" height="36" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="813" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">QP solve</text>
+<text x="1110" y="825" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">bicycle model + chance constraint</text>
+<rect x="1012.0" y="846" width="196" height="36" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="861" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">command (v, δ)</text>
+<text x="1110" y="873" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">speed and steering</text>
+<rect x="1012.0" y="894" width="196" height="36" rx="7" fill="#f5f5f5" stroke="#2a2a2a" stroke-width="1.0"/>
+<text x="1110" y="909" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="10" font-weight="700" font-style="normal" fill="#141414" text-anchor="middle">divergence watchdog</text>
+<text x="1110" y="921" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="8" font-weight="400" font-style="normal" fill="#5b5b5b" text-anchor="middle">stops if the loop diverges</text>
+<line x1="1110" y1="786" x2="1110" y2="791" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,790 L1110,797 L1114.5,790 z" fill="#cfcfcf"/>
+<line x1="1110" y1="834" x2="1110" y2="839" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,838 L1110,845 L1114.5,838 z" fill="#cfcfcf"/>
+<line x1="1110" y1="882" x2="1110" y2="887" stroke="#cfcfcf" stroke-width="1.6" stroke-linecap="round"/>
+<path d="M1105.5,886 L1110,893 L1114.5,886 z" fill="#cfcfcf"/>
+<text x="1232" y="772" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">Chance constraint from the</text>
+<text x="1232" y="788" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">graph's relative covariance</text>
+<text x="1232" y="804" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">(Σ = 0.018 m), small and</text>
+<text x="1232" y="820" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#bcb7ad" text-anchor="start">bounded by construction.</text>
+<text x="1002" y="976" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="italic" fill="#e8802f" text-anchor="start">Plan floor 0.46 m − body half-diag 0.353 m = 0.107 m margin; error 0.13–0.2 m → 7/48 graze.</text>
+<line x1="980" y1="640" x2="790" y2="584" stroke="#8d887f" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+<line x1="980" y1="900" x2="800" y2="357" stroke="#8d887f" stroke-width="1" stroke-dasharray="1.5 5" stroke-linecap="round"/>
+<text x="800" y="1024" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="9.5" font-weight="400" font-style="normal" fill="#8d887f" text-anchor="middle">Every number is produced by `make bench` from real runs; none is hand-written.   ·   vrindasaluja18/luna</text>
 </svg>
