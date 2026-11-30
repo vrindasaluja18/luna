@@ -15,16 +15,44 @@ files. Rendering this figure directly from a run is future work.*
 
 ## Architecture
 
-![LUNA architecture](docs/figures/architecture.svg)
+```mermaid
+flowchart TB
+    SIM["World and sensors (sim)<br/>seeded world · kinematic bicycle · camera / IMU / odom · faults"]
+    FE["Visual frontend<br/>FAST · BRIEF · KLT · stereo (SIMD)"]
+    BE["Pose graph<br/>fixed-lag · Schur · robust kernels · loop closure"]
+    MAP["Occupancy map<br/>probabilistic grid · free-space · mmap tiles"]
+    TOPO["Morse topology<br/>clearance → h(x) · critical points · persistence"]
+    PLAN["Planning<br/>corridor-graph A* · grid-A* fallback · B-spline"]
+    MPC["MPC control<br/>bicycle QP · chance constraints · watchdog"]
+    PLANT["Plant and score<br/>executes at truth · world collision check · TUM out"]
 
-*One tick through the stack, bottom to top: `sim` -> visual frontend -> pose
+    SIM -->|sensor frames| FE
+    FE -->|features · matches| BE
+    BE -->|optimised poses| MAP
+    MAP -->|clearance field| TOPO
+    TOPO -->|corridor graph| PLAN
+    PLAN -->|waypoints| MPC
+    MPC -->|v, δ| PLANT
+    BE -.->|loop closure| BE
+    PLANT -.->|motion sensed again| SIM
+
+    classDef perc fill:#e8f1f0,stroke:#2b6a6a,color:#141414,stroke-width:1.6px
+    classDef nav fill:#f7ede6,stroke:#c25a3c,color:#141414,stroke-width:1.6px
+    classDef io fill:#f2f0e9,stroke:#8b877f,color:#141414,stroke-width:1.4px
+    class SIM,PLANT io
+    class FE,BE,MAP perc
+    class TOPO,PLAN,MPC nav
+```
+
+*One tick through the stack, top to bottom: `sim` -> visual frontend -> pose
 graph -> occupancy map -> Morse topology -> planning -> MPC -> plant, all in one
-process. The orange block is the map-making core; planning and control sit above
-it. The dashed panels on the right expand the frontend, the topology layer and
-the controller. Every number on the card is produced by `make bench` from real
-runs, and the honest negatives are on it too: on a well-textured run the pose
-graph is worse than plain odometry, and 7 of 48 navigation runs graze a wall
-because the world-frame error is larger than the plan's margin.*
+process. Teal stages are perception and estimation, clay stages are navigation
+and control, and the dashed arrows are feedback: loop closure inside the pose
+graph, and the closed loop that returns motion to the sensors. Every number is
+produced by `make bench` from real runs, and the honest negatives are on it too:
+on a well-textured run the pose graph is worse than plain odometry, and 7 of 48
+navigation runs graze a wall because the world-frame error is larger than the
+plan's margin.*
 
 ## What is actually implemented
 

@@ -1,0 +1,26 @@
+flowchart TB
+    SIM["World and sensors (sim)<br/>seeded world · kinematic bicycle · camera / IMU / odom · faults"]
+    FE["Visual frontend<br/>FAST · BRIEF · KLT · stereo (SIMD)"]
+    BE["Pose graph<br/>fixed-lag · Schur · robust kernels · loop closure"]
+    MAP["Occupancy map<br/>probabilistic grid · free-space · mmap tiles"]
+    TOPO["Morse topology<br/>clearance → h(x) · critical points · persistence"]
+    PLAN["Planning<br/>corridor-graph A* · grid-A* fallback · B-spline"]
+    MPC["MPC control<br/>bicycle QP · chance constraints · watchdog"]
+    PLANT["Plant and score<br/>executes at truth · world collision check · TUM out"]
+
+    SIM -->|sensor frames| FE
+    FE -->|features · matches| BE
+    BE -->|optimised poses| MAP
+    MAP -->|clearance field| TOPO
+    TOPO -->|corridor graph| PLAN
+    PLAN -->|waypoints| MPC
+    MPC -->|v, δ| PLANT
+    BE -.->|loop closure| BE
+    PLANT -.->|motion sensed again| SIM
+
+    classDef perc fill:#e8f1f0,stroke:#2b6a6a,color:#141414,stroke-width:1.6px
+    classDef nav fill:#f7ede6,stroke:#c25a3c,color:#141414,stroke-width:1.6px
+    classDef io fill:#f2f0e9,stroke:#8b877f,color:#141414,stroke-width:1.4px
+    class SIM,PLANT io
+    class FE,BE,MAP perc
+    class TOPO,PLAN,MPC nav
