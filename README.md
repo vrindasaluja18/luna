@@ -17,11 +17,11 @@ files. Rendering this figure directly from a run is future work.*
 
 ![LUNA architecture](docs/figures/architecture.svg)
 
-*One tick through the stack: `sim` -> visual frontend -> pose graph ->
-occupancy map -> Morse topology -> planning -> MPC -> plant, all in one process.
-Teal stages are perception and estimation; clay stages are navigation and
-control. The two panels on the right expand the topology layer and the
-controller. Every number on the card is produced by `make bench` from real
+*One tick through the stack, bottom to top: `sim` -> visual frontend -> pose
+graph -> occupancy map -> Morse topology -> planning -> MPC -> plant, all in one
+process. The orange block is the map-making core; planning and control sit above
+it. The dashed panels on the right expand the frontend, the topology layer and
+the controller. Every number on the card is produced by `make bench` from real
 runs, and the honest negatives are on it too: on a well-textured run the pose
 graph is worse than plain odometry, and 7 of 48 navigation runs graze a wall
 because the world-frame error is larger than the plan's margin.*
